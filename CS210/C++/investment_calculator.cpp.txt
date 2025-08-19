@@ -1,0 +1,99 @@
+// investment_calculator.cpp
+#include "investment_calculator.h"
+
+void InvestmentCalculator::GetUserInput() {
+    std::cout << "*********************************\n";
+    std::cout << "********** Data Input ***********\n";
+    
+    std::cout << "Initial Investment Amount: $";
+    std::cin >> m_initialInvestment;
+    
+    std::cout << "Monthly Deposit: $";
+    std::cin >> m_monthlyDeposit;
+    
+    std::cout << "Annual Interest (%): ";
+    std::cin >> m_annualInterest;
+    
+    std::cout << "Number of years: ";
+    std::cin >> m_years;
+
+    if (m_initialInvestment < 0 || m_monthlyDeposit < 0 || 
+        m_annualInterest < 0 || m_years <= 0) {
+        throw std::invalid_argument("All values must be positive");
+    }
+}
+
+void InvestmentCalculator::DisplayInputSummary() const {
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "\n*********************************\n";
+    std::cout << "********** Data Input ***********\n";
+    std::cout << "Initial Investment Amount: $" << m_initialInvestment << "\n";
+    std::cout << "Monthly Deposit: $" << m_monthlyDeposit << "\n";
+    std::cout << "Annual Interest: " << m_annualInterest << "%\n";
+    std::cout << "Number of years: " << m_years << "\n";
+}
+
+void InvestmentCalculator::CalculateWithoutMonthlyDeposits() {
+    float totalAmount = m_initialInvestment;
+    
+    std::cout << "\n\n\tBalance and Interest Without Monthly Deposits\n";
+    std::cout << "==============================================================\n";
+    std::cout << std::left << std::setw(10) << "Year" 
+              << std::setw(20) << "Year End Balance" 
+              << "Year End Interest\n";
+    std::cout << "--------------------------------------------------------------\n";
+
+    for (int year = 0; year < m_years; ++year) {
+        const float interestAmount = totalAmount * (m_annualInterest / 100);
+        totalAmount += interestAmount;
+        
+        std::cout << std::setw(10) << (year + 1) 
+                  << "$" << std::setw(19) << totalAmount 
+                  << "$" << interestAmount << "\n";
+    }
+}
+
+void InvestmentCalculator::CalculateWithMonthlyDeposits() {
+    float totalAmount = m_initialInvestment;
+    
+    std::cout << "\n\n\tBalance and Interest With Monthly Deposits\n";
+    std::cout << "==============================================================\n";
+    std::cout << std::left << std::setw(10) << "Year" 
+              << std::setw(20) << "Year End Balance" 
+              << "Year End Interest\n";
+    std::cout << "--------------------------------------------------------------\n";
+
+    for (int year = 0; year < m_years; ++year) {
+        float yearlyTotalInterest = 0;
+        
+        for (int month = 0; month < 12; ++month) {
+            const float interestAmount = (totalAmount + m_monthlyDeposit) * 
+                                      (m_annualInterest / 100 / 12);
+            yearlyTotalInterest += interestAmount;
+            totalAmount += m_monthlyDeposit + interestAmount;
+        }
+        
+        std::cout << std::setw(10) << (year + 1) 
+                  << "$" << std::setw(19) << totalAmount 
+                  << "$" << yearlyTotalInterest << "\n";
+    }
+}
+
+void InvestmentCalculator::WaitForUser() const {
+    std::cout << "Press Enter to continue...";
+    std::cin.ignore();
+    std::cin.get();
+}
+
+void InvestmentCalculator::Run() {
+    try {
+        GetUserInput();
+        DisplayInputSummary();
+        WaitForUser();
+        
+        CalculateWithoutMonthlyDeposits();
+        CalculateWithMonthlyDeposits();
+    } catch (const std::exception& exception) {
+        std::cerr << "Error: " << exception.what() << "\n";
+    }
+}

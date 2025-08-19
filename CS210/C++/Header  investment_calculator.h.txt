@@ -1,0 +1,26 @@
+// Header : investment_calculator.h
+#ifndef INVESTMENT_CALCULATOR_H_
+#define INVESTMENT_CALCULATOR_H_
+
+#include <iostream>
+#include <iomanip>
+#include <cmath>
+
+class InvestmentCalculator {
+public:
+    void Run();
+
+private:
+    void GetUserInput();
+    void DisplayInputSummary() const;
+    void CalculateWithoutMonthlyDeposits();
+    void CalculateWithMonthlyDeposits();
+    void WaitForUser() const;
+
+    float m_initialInvestment;
+    float m_monthlyDeposit;
+    float m_annualInterest;
+    int m_years;
+};
+
+#endif // INVESTMENT_CALCULATOR_H_

@@ -1,0 +1,242 @@
+
+
+\section*{Problem 1}
+A 125-page document is being printed by five printers. Each page will be printed exactly once.
+
+\subsection*{(a)}
+\textbf{Problem:} Suppose that there are no restrictions on how many pages a printer can print. How many ways are there for the 125 pages to be assigned to the five printers?
+
+\textbf{Solution:}
+Each of the 125 pages has 5 choices (printers), so the total number of ways is:
+\[
+5^{125}
+\]
+
+\subsection*{(b)}
+\textbf{Problem:} Suppose the first and the last page of the document must be printed in color, and only two printers are able to print in color. The two color printers can also print black and white. How many ways are there for the 125 pages to be assigned to the five printers?
+
+\textbf{Solution:}
+\begin{itemize}
+\item First and last pages must be printed by one of the two color printers: $2 \times 2 = 4$ choices
+\item The remaining 123 pages can be printed by any of the 5 printers: $5^{123}$ choices
+\end{itemize}
+Total number of ways:
+\[
+4 \times 5^{123}
+\]
+
+\subsection*{(c)}
+\textbf{Problem:} Suppose that all the pages are black and white, but each group of 25 consecutive pages (1-25, 26-50, 51-75, 76-100, 101-125) must be assigned to the same printer. Each printer can be assigned 0, 25, 50, 75, 100, or 125 pages to print. How many ways are there for the 125 pages to be assigned to the five printers?
+
+\textbf{Solution:}
+This is equivalent to assigning 5 groups to 5 printers where each printer can get 0 to 5 groups. The number of ways is the number of solutions to:
+\[
+x_1 + x_2 + x_3 + x_4 + x_5 = 5
+\]
+where $x_i \geq 0$ represents the number of groups assigned to printer $i$. This is a stars and bars problem:
+\[
+\binom{5+5-1}{5} = \binom{9}{5} = 126
+\]
+
+\section*{Problem 2}
+Ten kids line up for recess. The names of the kids are: \{Alex, Bobby, Cathy, Dave, Emy, Frank, George, Homa, Ian, Jim\}.
+
+\subsection*{(a)}
+\textbf{Problem:} What is the output of f on the following input?
+(Frank, George, Homa, Jim, Alex, Dave, Cathy, Emy, Ian, Bobby)
+
+\textbf{Solution:}
+Since George is ahead of Dave in the input, $f(x) = x$:
+\[
+\text{(Frank, George, Homa, Jim, Alex, Dave, Cathy, Emy, Ian, Bobby)}
+\]
+
+\subsection*{(b)}
+\textbf{Problem:} What is the output of f on the following input?
+(Emy, Ian, Dave, Homa, Jim, Alex, Bobby, Frank, George, Cathy)
+
+\textbf{Solution:}
+Dave is ahead of George, so we swap them:
+\[
+\text{(Emy, Ian, George, Homa, Jim, Alex, Bobby, Frank, Dave, Cathy)}
+\]
+
+\subsection*{(c)}
+\textbf{Problem:} Is the function f a k-to-1 correspondence for some positive integer k? If so, for what value of k? Justify your answer.
+
+\textbf{Solution:}
+Yes, $f$ is a 2-to-1 correspondence. For any ordering where George is ahead of Dave, there is exactly one corresponding ordering where Dave is ahead of George (obtained by swapping them). Thus, each element in $T$ has exactly two pre-images in $S$.
+
+\subsection*{(d)}
+\textbf{Problem:} Given $|S| = 3628800$, determine $|T|$.
+
+\textbf{Solution:}
+Since $f$ is 2-to-1:
+\[
+|S| = 2|T| \implies |T| = \frac{3628800}{2} = 1814400
+\]
+
+\section*{Problem 3}
+Compute the number of passwords that satisfy the given constraints.
+
+\subsection*{(i)}
+\textbf{Problem:} Strings of length 7. Characters can be special characters, digits, or letters, with no repeated characters.
+
+\textbf{Solution:}
+Total characters = 10 digits + 26 letters + 4 special = 40 characters.
+Number of passwords:
+\[
+P(40,7) = 40 \times 39 \times 38 \times 37 \times 36 \times 35 \times 34
+\]
+
+\subsection*{(ii)}
+\textbf{Problem:} Strings of length 6. Characters can be special characters, digits, or letters, with no repeated characters. The first character cannot be a special character.
+
+\textbf{Solution:}
+First character: 36 choices (digits + letters)
+Remaining characters: $P(39,5) = 39 \times 38 \times 37 \times 36 \times 35$
+Total:
+\[
+36 \times P(39,5)
+\]
+
+\section*{Problem 4}
+A group of four friends goes to a restaurant offering 12 different main dishes.
+
+\subsection*{(i)}
+\textbf{Problem:} The group orders four different dishes to share. How many possible orders?
+
+\textbf{Solution:}
+\[
+\binom{12}{4}
+\]
+
+\subsection*{(ii)}
+\textbf{Problem:} Each individual orders a main course (possibly same dish). How many possible orders?
+
+\textbf{Solution:}
+Each of 4 friends has 12 choices:
+\[
+12^4
+\]
+
+\subsection*{(iii)}
+\textbf{Problem:} How many 7-length passwords (digits and lowercase letters) containing at least one digit?
+
+\textbf{Solution:}
+Total possible - all letters:
+\[
+36^7 - 26^7
+\]
+
+\subsection*{(iv)}
+\textbf{Problem:} How many 7-length passwords (digits and lowercase letters) containing at least one digit and at least one letter?
+
+\textbf{Solution:}
+Total possible - all digits - all letters:
+\[
+36^7 - 10^7 - 26^7
+\]
+
+\section*{Problem 5}
+\subsection*{(i)}
+\textbf{Problem:} Group 1 has 170 students taking at least one of Calculus, Sociology, or Spanish. Given:
+\begin{itemize}
+\item Calculus: 61
+\item Sociology: 78
+\item Spanish: 72
+\item Calculus and Sociology: 15
+\item Calculus and Spanish: 20
+\item Sociology and Spanish: 13
+\end{itemize}
+How many took all three?
+
+\textbf{Solution:}
+Using inclusion-exclusion:
+\[
+170 = 61 + 78 + 72 - 15 - 20 - 13 + x \implies x = 7
+\]
+
+\subsection*{(ii)}
+\textbf{Problem:} Group 2 data:
+\begin{itemize}
+\item Calculus: 32
+\item Sociology: 22
+\item Spanish: 16
+\item Calculus and Sociology: 10
+\item Calculus and Spanish: 8
+\item Sociology and Spanish: 11
+\item All three: 5
+\item None: 15
+\end{itemize}
+How many students in Group 2?
+
+\textbf{Solution:}
+Using inclusion-exclusion for those taking at least one course:
+\[
+32 + 22 + 16 - 10 - 8 - 11 + 5 = 46
+\]
+Total students = 46 (taking) + 15 (none) = 61
+
+\section*{Problem 6}
+A coin is flipped five times. Each outcome is a string of length 5 from \{H, T\}.
+
+\subsection*{(a)}
+\textbf{Problem:} The first and last flips come up heads.
+
+\textbf{Solution:}
+Event: $\{H***H\}$ where each * is H or T. There are $2^3 = 8$ such outcomes.
+Probability:
+\[
+\frac{8}{32} = \frac{1}{4}
+\]
+
+\subsection*{(b)}
+\textbf{Problem:} At least two consecutive heads.
+
+\textbf{Solution:}
+Easier to count complement (no two consecutive heads):
+Total outcomes: 32
+Number with no two consecutive heads: 13 (Fibonacci sequence F_{5+2})
+Probability:
+\[
+1 - \frac{13}{32} = \frac{19}{32}
+\]
+
+\subsection*{(c)}
+\textbf{Problem:} First flip is tails and at least two consecutive heads.
+
+\textbf{Solution:}
+Count outcomes starting with T that have at least two consecutive H's.
+Total T**** outcomes: 16
+Number with no two consecutive H's: 8 (F_{4+2})
+Probability:
+\[
+\frac{16 - 8}{32} = \frac{8}{32} = \frac{1}{4}
+\]
+
+\section*{Problem 7}
+An editor has k documents to review, including "Relaxation Through Mathematics" (R) and "The Joy of Calculus" (J).
+
+\subsection*{(a)}
+\textbf{Problem:} Probability that R is first.
+
+\textbf{Solution:}
+\[
+\frac{1}{k}
+\]
+
+\subsection*{(b)}
+\textbf{Problem:} Probability that R and J are next to each other.
+
+\textbf{Solution:}
+Treat R and J as a single document: (k-1)! arrangements
+They can be ordered as RJ or JR: 2 possibilities
+Total favorable: $2(k-1)!$
+Total possible: $k!$
+Probability:
+\[
+\frac{2(k-1)!}{k!} = \frac{2}{k}
+\]
+
+\end{document}

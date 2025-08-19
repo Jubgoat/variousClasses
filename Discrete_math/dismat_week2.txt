@@ -1,0 +1,120 @@
+{{
+
+\textbf{Part 1.} The argument is \textbf{invalid}. Consider the truth assignment where $p$ is true, $q$ is false, and $r$ is false. Then $(p \land q) \to r$ is true (since $p \land q$ is false), but $(p \lor q) \to r$ is false (since $p \lor q$ is true and $r$ is false).
+
+\textbf{Part 2.}
+
+(a) \textbf{Converse error}: Let $p$ be false and $q$ be true. Then $p \to q$ is true and $q$ is true, but $p$ is false.
+
+(b) \textbf{Inverse error}: Let $p$ be false and $q$ be true. Then $p \to q$ is true and $\neg p$ is true, but $\neg q$ is false.
+
+\textbf{Part 3.}
+
+(a) Let:
+\begin{itemize}
+\item $A$ = "The patient has high blood pressure"
+\item $B$ = "The patient has diabetes"
+\item $C$ = "The patient has high cholesterol"
+\end{itemize}
+
+The argument becomes:
+\begin{align*}
+& A \lor B \\
+& B \lor C \\
+\therefore\ & A \lor C
+\end{align*}
+
+This is \textbf{invalid}. Counterexample: Let $A$ be false, $B$ be true, and $C$ be false. Then both premises are true but the conclusion is false.
+
+\textbf{Problem 2}
+
+\textbf{Part 1.}
+
+(a) \textbf{Invalid}. Just because some student is getting an A doesn't mean John specifically is getting an A.
+
+(b) \textbf{Invalid}. This is the converse error. Suzy might have gotten a prize for other reasons.
+
+\textbf{Part 2.}
+
+(a) \textbf{Valid}. If there exists an $x$ for which both $P(x)$ and $Q(x)$ are true, then certainly there exists an $x$ for which $Q(x)$ is true and there exists an $x$ (possibly different) for which $P(x)$ is true.
+
+(b) \textbf{Invalid}. Let the domain be $\{a, b\}$, with $P(a) = \text{true}$, $P(b) = \text{false}$, $Q(a) = \text{false}$, $Q(b) = \text{true}$. Then $\forall x (P(x) \lor Q(x))$ holds, but neither $\forall x Q(x)$ nor $\forall x P(x)$ holds.
+
+\textbf{Problem 3}
+
+\textbf{Proof:} Suppose $a$, $b$, and $c$ are integers such that $b$ is a multiple of $a^3$ and $c$ is a multiple of $b^2$. Then there exist integers $k$ and $m$ such that:
+\begin{align*}
+b &= a^3k \\
+c &= b^2m = (a^3k)^2m = a^6k^2m
+\end{align*}
+Thus $c$ is a multiple of $a^6$. \qed
+
+\textbf{Problem 4}
+
+\textbf{Proof:} Let $n$, $n+1$, $n+2$, $n+3$ be four consecutive integers. Their squares sum to:
+\begin{align*}
+& n^2 + (n+1)^2 + (n+2)^2 + (n+3)^2 \\
+= & n^2 + (n^2 + 2n + 1) + (n^2 + 4n + 4) + (n^2 + 6n + 9) \\
+= & 4n^2 + 12n + 14 \\
+= & 2(2n^2 + 6n + 7)
+\end{align*}
+which is clearly even. \qed
+
+\textbf{Problem 5}
+
+\textbf{Proof:} We prove the contrapositive: If $y$ is rational, then $xy$ is rational. 
+
+Let $y = \frac{a}{b}$ where $a,b$ are integers ($b \neq 0$). Since $x$ is rational, let $x = \frac{c}{d}$ where $c,d$ are integers ($d \neq 0$). Then:
+\[ xy = \frac{c}{d} \cdot \frac{a}{b} = \frac{ca}{db} \]
+which is rational. \qed
+
+\textbf{Problem 6}
+
+\textbf{Proof:} Suppose for contradiction that the average of four real numbers $a,b,c,d$ is less than all of them. Then:
+\[ \frac{a+b+c+d}{4} < a \]
+\[ \frac{a+b+c+d}{4} < b \]
+\[ \frac{a+b+c+d}{4} < c \]
+\[ \frac{a+b+c+d}{4} < d \]
+Adding these inequalities gives:
+\[ a+b+c+d < a+b+c+d \]
+which is a contradiction. \qed
+
+\textbf{Problem 7}
+
+(a) \textbf{True.} When adding $\frac{a}{b} + \frac{c}{d} = \frac{ad+bc}{bd}$, if $b$ and $d$ are odd, then $bd$ is odd. The numerator $ad+bc$ may be even or odd, but any common factor must divide both numerator and denominator. Since $bd$ is odd, any cancellation won't introduce a factor of 2, so $f$ remains odd.
+
+(b) \textbf{False.} Counterexample: $\frac{1}{2} + \frac{1}{2} = \frac{4}{4} = \frac{1}{1}$. Here $b=d=2$ (even) but $f=1$ (odd).
+
+\textbf{Problem 8}
+
+(a) For $P(3)$:
+\[ 1^2 + 2^2 + 3^2 = 1 + 4 + 9 = 14 \]
+\[ \frac{3(3+1)(2\cdot3+1)}{6} = \frac{3 \cdot 4 \cdot 7}{6} = 14 \]
+Thus $P(3)$ holds.
+
+(b) $P(k): \sum_{j=1}^k j^2 = \frac{k(k+1)(2k+1)}{6}$
+
+(c) $P(k+1): \sum_{j=1}^{k+1} j^2 = \frac{(k+1)(k+2)(2(k+1)+1)}{6}$
+
+(d) In the base case, we must prove $P(1)$ holds.
+
+(e) In the inductive step, we must prove that if $P(k)$ holds for some $k \geq 1$, then $P(k+1)$ holds.
+
+(f) The inductive hypothesis is that $P(k)$ holds for some $k \geq 1$.
+
+(g) \textbf{Proof by induction:}
+\begin{itemize}
+\item \textbf{Base case ($n=1$):} $1^2 = 1 = \frac{1(2)(3)}{6}$ holds.
+\item \textbf{Inductive step:} Assume $P(k)$ holds. Then:
+\begin{align*}
+\sum_{j=1}^{k+1} j^2 &= \sum_{j=1}^k j^2 + (k+1)^2 \\
+&= \frac{k(k+1)(2k+1)}{6} + (k+1)^2 \quad \text{(by IH)} \\
+&= \frac{k(k+1)(2k+1) + 6(k+1)^2}{6} \\
+&= \frac{(k+1)[k(2k+1) + 6(k+1)]}{6} \\
+&= \frac{(k+1)(2k^2 + 7k + 6)}{6} \\
+&= \frac{(k+1)(k+2)(2k+3)}{6}
+\end{align*}
+which shows $P(k+1)$ holds. \qed
+\end{itemize}
+
+\end{document}

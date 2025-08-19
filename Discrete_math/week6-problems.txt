@@ -1,0 +1,125 @@
+\documentclass{article}
+\usepackage{amsmath, amssymb}
+
+\begin{document}
+
+\section*{Problem 1}
+
+\textbf{(a)} The two graphs are \textbf{equal}. Both represent:
+\begin{itemize}
+    \item Vertices: $a, b, c, d, e$
+    \item Edges: $ab, ac, bc, cd, ce, de$
+\end{itemize}
+
+\textbf{(b)} The adjacency matrix does \textbf{not} match Figure 3. The matrix shows edges: $ac, ad, dc, be$, but Figure 3 has edges: $ac, ad, dc, eb$ (which is the same as $be$, so they are equal). 
+
+\textbf{Correction:} The graphs are equal because the adjacency matrix correctly represents Figure 3.
+
+\textbf{(c)} The two graphs are \textbf{isomorphic}. A mapping is:
+\begin{itemize}
+    \item $1 \rightarrow a$, $2 \rightarrow d$, $3 \rightarrow c$, $4 \rightarrow f$, $5 \rightarrow b$, $6 \rightarrow e$
+    \item Edge preservation is verified (e.g., $1-2 \rightarrow a-d$, etc.)
+\end{itemize}
+
+\textbf{(d)} The first graph (5-cycle) and second graph (4 vertices with degree sequence 3,3,3,3) are \textbf{not isomorphic} because:
+\begin{itemize}
+    \item The 5-cycle has all vertices of degree 2
+    \item The second graph has all vertices of degree 3
+\end{itemize}
+
+\section*{Problem 2}
+
+\begin{itemize}
+    \item \textbf{(i)} Maximum path length: \textbf{7} (e.g., $D-A-B-H-G-E-I-C$)
+    \item \textbf{(ii)} Maximum cycle length: \textbf{6} (e.g., $D-A-B-E-I-F-D$)
+    \item \textbf{(iii)} Open walk (trail, not path): $A-B-F-I-C$ (repeats vertices)
+    \item \textbf{(iv)} Closed walk (not circuit): $A-B-E-A-D$ (repeats edges)
+    \item \textbf{(v)} Circuit of length 0: Trivially, any single vertex (e.g., $D$)
+\end{itemize}
+
+\section*{Problem 3}
+
+\textbf{(a) Connected Components:}
+\begin{itemize}
+    \item (i) All 5 vertices are isolated
+    \item (ii) Two components: $\{a, b, d, f\}$ and $\{c, e\}$
+\end{itemize}
+
+\textbf{(b) Edge/Vertex Connectivity:}
+\begin{itemize}
+    \item (i) Edge connectivity = 1 (cut edge: $(6,7)$), Vertex connectivity = 1 (cut vertex: 6)
+    \item (ii) Edge connectivity = 2 (cut edges: $\{(3,7), (3,6)\}$), Vertex connectivity = 2 (cut vertices: 2, 6)
+\end{itemize}
+
+\section*{Problem 4}
+
+\begin{itemize}
+    \item \textbf{(a)} No Euler circuit (vertices $a, b, d, e$ have odd degrees)
+    \item \textbf{(b)} No Euler circuit (vertices $a, b, d, e, g$ have odd degrees)
+    \item \textbf{(c)}
+    \begin{itemize}
+        \item (i) No Euler trail (4 vertices have odd degrees)
+        \item (ii) Euler trail exists (e.g., $a-f-b-c-d-e-b-a-d-f$)
+    \end{itemize}
+\end{itemize}
+
+\section*{Problem 5 (Prefix Code)}
+
+\begin{itemize}
+    \item \textbf{(a)} "day" $\rightarrow$ \texttt{111001}
+    \item \textbf{(b)} "candy" $\rightarrow$ \texttt{110111110011}
+    \item \textbf{(c)} "1110101101" $\rightarrow$ "dane"
+    \item \textbf{(d)} "111001101110010" $\rightarrow$ "daycandy"
+\end{itemize}
+
+\section*{Problem 6 (Tree Traversal)}
+
+\begin{itemize}
+    \item \textbf{(a)} Post-order: \textbf{f, i, h, e, b, g, c, a, d}
+    \item \textbf{(b)} Pre-order: \textbf{d, b, e, h, i, f, a, c, g}
+\end{itemize}
+
+\section*{Problem 7 (BFS/DFS)}
+
+\begin{itemize}
+    \item \textbf{(a)} BFS tree (start at $a$):
+    \begin{itemize}
+        \item Edges: $a-c, a-f, a-d, a-g, c-b, f-e$
+    \end{itemize}
+    \item \textbf{(b)} DFS tree (start at $a$):
+    \begin{itemize}
+        \item Edges: $a-c, c-b, b-f, f-e, a-d, d-g$
+    \end{itemize}
+\end{itemize}
+
+\section*{Problem 8 (Prim's Algorithm)}
+
+\begin{itemize}
+    \item \textbf{(a)} Order of edge additions:
+    \begin{enumerate}
+        \item $a-e$ (2)
+        \item $e-f$ (2)
+        \item $f-d$ (1)
+        \item $e-c$ (5)
+        \item $c-b$ (5)
+    \end{enumerate}
+    Total weight: \textbf{15}
+    
+    \item \textbf{(b)} Force include $\{d,e\}$:
+    \begin{enumerate}
+        \item $d-e$ (4)
+        \item $e-a$ (2)
+        \item $e-f$ (2)
+        \item $e-c$ (5)
+        \item $c-b$ (5)
+    \end{enumerate}
+    Total weight: \textbf{18}
+    
+    \item \textbf{(c)} To include edge $\{u,v\}$:
+    \begin{enumerate}
+        \item Start Prim's with $\{u,v\}$ already in the tree
+        \item Proceed as usual, ensuring no cycles
+    \end{enumerate}
+\end{itemize}
+
+\end{document}
